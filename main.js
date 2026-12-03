@@ -2,7 +2,7 @@ Game.registerMod('GoldenEagles', {
     init: function () {
         Game.Notify(
             'Golden Eagles',
-            'Your mod is loaded!',
+            'Modden fungerar!',
             [0, 0]
         );
     }
