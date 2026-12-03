@@ -1,23 +1,20 @@
-
 Game.registerMod('GoldenEagles', {
     init: function () {
-        AddLanguage('EN', 'English', {
-            'cookie': 'Golden Eagle',
-            'Cookies': 'Golden Eagles',
-            'Cookies in bank:': 'Golden Eagles in bank:',
-            'Cookies baked (this ascension):': 'Golden Eagles earned (this ascension):',
-            'Cookies baked (all time):': 'Golden Eagles earned (all time):',
-            'Cookies forfeited by ascending:': 'Golden Eagles forfeited by ascending:',
-            'Cookies per second:': 'Golden Eagles per second:',
-            'Raw cookies per second:': 'Raw Golden Eagles per second:',
-            'Cookies per click:': 'Golden Eagles per click:',
-            'Cookie clicks:': 'Golden Eagle clicks:',
-            'Hand-made cookies:': 'Hand-made Golden Eagles:'
-        }, true);
+        setInterval(function () {
+            const cookies = document.getElementById('cookies');
+
+            if (cookies && cookies.firstChild) {
+                cookies.firstChild.nodeValue =
+                    cookies.firstChild.nodeValue.replace(
+                        /cookies/gi,
+                        'Golden Eagles'
+                    );
+            }
+        }, 500);
 
         Game.Notify(
             'Golden Eagles',
-            'Currency renamed successfully!',
+            'Currency rename active!',
             [0, 0]
         );
     }
