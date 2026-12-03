@@ -1,25 +1,19 @@
 
 Game.registerMod('GoldenEagles', {
     init: function () {
-        var replacements = {};
-
-        for (var key in locStrings) {
-            var value = locStrings[key];
-
-            if (typeof value !== 'string') continue;
-
-            // Behåll uttryck som handlar om golden cookies
-            // och spelets namn.
-            if (/golden cookie|cookie clicker/i.test(value)) continue;
-
-            if (/cookie/i.test(value)) {
-                replacements[key] = value
-                    .replace(/cookies/gi, 'Golden Eagles')
-                    .replace(/cookie/gi, 'Golden Eagle');
-            }
-        }
-
-        AddLanguage('EN', 'English', replacements, true);
+        AddLanguage('EN', 'English', {
+            'cookie': 'Golden Eagle',
+            'Cookies': 'Golden Eagles',
+            'Cookies in bank:': 'Golden Eagles in bank:',
+            'Cookies baked (this ascension):': 'Golden Eagles earned (this ascension):',
+            'Cookies baked (all time):': 'Golden Eagles earned (all time):',
+            'Cookies forfeited by ascending:': 'Golden Eagles forfeited by ascending:',
+            'Cookies per second:': 'Golden Eagles per second:',
+            'Raw cookies per second:': 'Raw Golden Eagles per second:',
+            'Cookies per click:': 'Golden Eagles per click:',
+            'Cookie clicks:': 'Golden Eagle clicks:',
+            'Hand-made cookies:': 'Hand-made Golden Eagles:'
+        }, true);
 
         Game.Notify(
             'Golden Eagles',
