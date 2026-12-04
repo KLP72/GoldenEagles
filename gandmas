@@ -1,0 +1,43 @@
+(() => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+
+    const img = new Image();
+
+    img.onload = () => {
+      const tile = document.createElement('canvas');
+      tile.width = 64;
+      tile.height = 64;
+
+      const ctx = tile.getContext('2d');
+      const scale = Math.min(64 / img.width, 64 / img.height);
+      const w = img.width * scale;
+      const h = img.height * scale;
+
+      ctx.drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h);
+
+      const grandma = Game.Objects['Grandma'];
+      grandma.art.pic = 'customGrandma.png';
+
+      const oldPic = window.Pic;
+      window.Pic = function(name) {
+        if (name === 'customGrandma.png') return tile;
+        return oldPic(name);
+      };
+
+      grandma.pics = [];
+      grandma.draw();
+
+      console.log('Ny mormorsbild vald!');
+    };
+
+    img.src = URL.createObjectURL(file);
+  };
+
+  input.click();
+})();
