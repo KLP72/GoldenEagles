@@ -1,0 +1,22 @@
+(() => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+    const icon = document.getElementById('productIcon1');
+
+    icon.style.backgroundImage = `url("${url}")`;
+    icon.style.backgroundSize = 'contain';
+    icon.style.backgroundPosition = 'center';
+    icon.style.backgroundRepeat = 'no-repeat';
+
+    console.log('Grandma-ikonen är bytt!');
+  };
+
+  input.click();
+})();
