@@ -20,4 +20,3 @@
 
   input.click();
 })();
-document.getElementById('productName0').textContent = 'Viggen';
